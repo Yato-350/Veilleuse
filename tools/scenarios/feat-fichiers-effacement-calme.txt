@@ -1,0 +1,19 @@
+# L'effacement de Dodo with « Réduire les flashs » (scenes/erase.ts): the same plea, but no torn screen of colours at
+# the end: black, and « NON » fading in, dim. Then the same dialogs.
+query: debug=files&lang=fr
+wait:1200
+eval: window.V = window.__veilleuse
+assert: (async () => { (await import('/src/engine/fx.ts')).fx.reduceFlashes = true; return true; })()
+ArrowDown
+wait:120
+KeyZ
+wait:200
+KeyZ
+waitfor: V.scene() === 'EraseScene'
+assert: V.game.top.calm === true
+waitfor: V.game.top.phase === 'burst'
+wait:450
+shot:non-calme
+assert: (() => { const c = document.querySelector('canvas'); const g = c.getContext('2d'); const d = g.getImageData(4, 4, 1, 1).data; return d[0] < 20 && d[1] < 20 && d[2] < 20; })()
+zuntil: V.scene() === 'FilesScene'
+assert: V.G.meta.deleted.join() === 'dodo'

@@ -1,0 +1,27 @@
+# Le regard de Dodo (2.2+, scenes/gaze.ts): Interlude III, back in bed after the bag, before « Tu vois ? Tu reviens
+# toujours. ». The bedroom as the plush sees it: « ● REC », then red boxes lock on to the nightlight (« PILE 3 % »),
+# the window (« AUBE ? », sewn over: « NON »), the door (« SORTIE » → « PAS DE SORTIE »), the phone (« 0:41 »), the
+# photo (« QUI ? »), the clock, and Noa (« SOMMEIL … % », then « EN SÉCURITÉ »). Last, the whole screen, with the
+# player's name under it (« ALEX AUSSI. »). Then Dodo's words, as before. Once per run (i3_regard).
+query: debug=script&name=interlude3_fin&lang=fr
+wait:800
+eval: window.V = window.__veilleuse
+eval: (V.G.state.playerName = 'Alex', 1)
+eval: window.TXT = () => { const D = V.dialogue; return D.busy ? (D.pages[D.pageIdx]?.lines || []).map((l) => l.map((c) => c.ch).join('')).join(' ') : ''; }
+eval: window.SEEN = []
+eval: window.LABELS = new Set()
+eval: (setInterval(() => { const t = TXT(); if (t && SEEN[SEEN.length - 1] !== t) SEEN.push(t); const s = V.game.top; if (s && s.constructor.name === 'GazeScene') for (const l of s.labels()) LABELS.add(l); }, 40), 1)
+eval: window.SAW = (s) => SEEN.some((t) => t.includes(s))
+zuntil: V.scene() === 'GazeScene'
+assert: V.G.state.flags.i3_regard === true && !SAW('Tu vois ?')
+waitfor: V.game.top.t >= 236
+shot:boites
+waitfor: V.game.top.t >= 400
+shot:sommeil
+waitfor: V.game.top.t >= 540
+shot:toi
+assert: ['PILE 3 %', 'AUBE ?', 'NON', 'SORTIE', 'PAS DE SORTIE', '0:41', 'QUI ?', 'TOUJOURS LA NUIT', 'NOA', 'SOMMEIL 99 %', 'EN SÉCURITÉ', 'ALEX AUSSI.'].every((l) => LABELS.has(l))
+waitfor: V.scene() !== 'GazeScene'
+zuntil: V.dialogue.choices
+assert: SAW('Tu vois ?') && SAW('Tu reviens toujours.')
+assert: V.i18nMissing().length === 0

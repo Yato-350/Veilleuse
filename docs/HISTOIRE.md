@@ -768,7 +768,19 @@ Cartes : `chambre`, `appartement_nuit`.
    - le bracelet « MINA — PÉD. 3 — CH. 304 » ;
    - le vieux téléphone de Maman (éteint, pas de chargeur) ;
    - le polaroïd **`polaroid_dodo`** (T2).
-6. Retour au lit. Dodo, dans le réel : « Tu vois ? Tu reviens toujours. » [Dormir ?] lance le chapitre 4.
+6. Retour au lit. **Le regard de Dodo (2.2)** : neuf secondes, la chambre vue par la peluche sur l'oreiller.
+   - Le module vocal enregistre : « ● REC », un viseur, une pile presque vide.
+   - Des cadres rouges se posent un par un sur ce qu'il surveille : la veilleuse (« PILE 3 % ») ; la fenêtre
+     (« AUBE ? », barrée d'un X cousu : « NON », la fausse aube vient de passer) ; la porte (« SORTIE », barrée :
+     « PAS DE SORTIE ») ; le téléphone (« 0:41 », l'appel du journal) ; la photo découpée (« QUI ? ») ; l'horloge
+     (« TOUJOURS LA NUIT ») ; enfin Noa, avec un sablier : « SOMMEIL 12 % » … « 99 % ».
+   - Les cadres s'en vont, sauf celui de Noa : « EN SÉCURITÉ ». Un dernier cadre prend tout l'écran, avec le prénom
+     du joueur dessous : « … AUSSI. » Puis l'image coupe.
+   - Une fois par partie (`i3_regard`). Jamais quand Dodo s'est tu pour de bon (`meta.dodoSilent`). Si `dodo.chr`
+     est supprimé, les étiquettes sont de la friture. Rien ne clignote : le point REC une fois par seconde ; avec
+     « Réduire les flashs », la fin s'efface au lieu de couper.
+
+   Puis Dodo, dans le réel : « Tu vois ? Tu reviens toujours. » [Dormir ?] lance le chapitre 4.
 
 ---
 
@@ -1231,6 +1243,9 @@ restent rares, une fois chacun, et suivent les limites du § 6.1.
 - Une photo de famille où le visage de Noa est découpé aux ciseaux. Les petits visages sont rangés dans un tiroir.
 - Des centaines de « bonne nuit » envoyés à un numéro mort. Une inconnue répond : « S'il vous plaît, arrêtez. »
 - Le fil du casque enroulé à en couper le plastique.
+- La chambre vue par Dodo : des cadres rouges sur la porte (« PAS DE SORTIE »), sur Noa (« EN SÉCURITÉ »), puis
+  sur tout l'écran, avec le prénom du joueur (2.2).
+- Hors du jeu, la supplique de Dodo pendant qu'on supprime son fichier, et « Tu peux dormir maintenant. » (2.2).
 - Le dos de Dodo pelé, du coton sous les ongles de Noa, une couture qui lâche pendant la nuit.
 - La voix d'enfant qui grésille et ralentit, et Noa qui finit la phrase avec la voix de la peluche.
 - Le reflet aux yeux fermés.
@@ -1458,7 +1473,7 @@ Manger fait reculer les visions. Rien au final : Noa se réveille.
 | Heure réelle 3:14, pendant un interlude | Le téléphone vibre : « Mina 🐑 — appel entrant », puis « appel manqué ». On ne peut pas répondre. |
 | `meta.dodoSilent` | Prologue sans Dodo (§3.3) |
 | Toute fin v2 | Prologue : « Tu reviens. Tu sais, toi. Tu ne lui diras rien, hein ? » |
-| `meta.deleted` (« Fichiers », après une première fin) | `dodo.chr`, `mina.chr` ou `maman.chr` supprimé : chaque réplique du personnage devient de la friture (▓█░) sous « ??? », sans portrait, et son sprite clignote, dans le monde et en combat. Aucune scène n'est retirée. Dodo commente tant que son fichier existe (« Tu ne peux pas m'effacer. Je suis dans tous les autres. »). La corbeille restaure. `noa.chr` est « en cours d'utilisation ». |
+| `meta.deleted` (« Fichiers », après une première fin) | `dodo.chr`, `mina.chr` ou `maman.chr` supprimé : chaque réplique du personnage devient de la friture (▓█░) sous « ??? », sans portrait, et son sprite clignote, dans le monde et en combat. Aucune scène n'est retirée. Dodo commente tant que son fichier existe (« Tu ne peux pas m'effacer. Je suis dans tous les autres. »). La corbeille restaure. `noa.chr` est « en cours d'utilisation ». **L'effacement (2.2)** : la première fois que `dodo.chr` est supprimé, la commande se tape dans un terminal, une barre de progression se remplit, et Dodo, forme bleue pendue à six fils rouges au-dessus de deux yeux-boutons géants, supplie en rouge pendant que les fils cassent : « Qu'est-ce que tu fais ? », « Je veille sur lui. C'est tout ce que je fais. », « Tant que c'est sa faute, elle est encore un peu là. », « Si tu m'enlèves… elle est juste partie. », « Il aura froid. Il aura peur du noir. », « Je t'en supplie. » (la barre attend à 99 %), « Attends— », « non ». Sa voix baisse comme celle de la Pile. L'écran se déchire (au plus trois changements par seconde ; avec « Réduire les flashs », un fondu au noir), puis deux fenêtres système sur un bureau gris : « dodo.chr a été supprimé. » [OK], « Tu peux dormir maintenant. » [OK]. De retour dans l'explorateur : « ??? : « Dors. » », qui part en friture. Les fois suivantes (`meta.dodoErased`) : la commande, la barre, « Encore ? », et la seconde fenêtre seulement. |
 
 ---
 

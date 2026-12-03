@@ -1,0 +1,12 @@
+# Le regard de Dodo with dodo.chr deleted (« Fichiers »): the boxes still lock on, the labels are static (▓█░). After
+# the secret ending (meta.dodoSilent), no gaze at all: lot10-dodo-silencieux-i3.
+query: debug=script&name=interlude3_fin&lang=fr&meta=endings:aube,deleted:dodo
+wait:800
+eval: window.V = window.__veilleuse
+eval: window.LABELS = new Set()
+eval: (setInterval(() => { const s = V.game.top; if (s && s.constructor.name === 'GazeScene') for (const l of s.labels()) LABELS.add(l); }, 40), 1)
+zuntil: V.scene() === 'GazeScene'
+waitfor: V.game.top.t >= 300
+shot:statique
+waitfor: V.scene() !== 'GazeScene'
+assert: LABELS.size > 5 && [...LABELS].every((l) => !/[A-Za-zÀ-ÿ]/.test(l))

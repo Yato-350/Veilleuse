@@ -51,7 +51,7 @@ const MORSE: Record<string, string> = {
 
 /** A word in Morse, letter by letter (accents dropped): « PILE » → ['.--.', '..', '.-..', '.']. */
 export function morse(word: string): string[] {
-  return [...word.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase()].map((c) => MORSE[c] ?? '');
+  return [...word.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase()].map((c) => MORSE[c] ?? ''); // i18n-ignore
 }
 
 /** Mina's message, in the reader's language, one word per row (Morse has no case: the words are upper-cased for the checks). */

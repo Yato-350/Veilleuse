@@ -1,0 +1,70 @@
+# L'effacement de Dodo (2.2+, scenes/erase.ts). « Fichiers »: the first deletion of dodo.chr. The command is typed in a
+# terminal; then a progress bar, and Dodo — a blue shape hung by six red threads over two giant button eyes — pleads
+# in red while the bar fills and the threads snap (« Tant que c'est sa faute, elle est encore un peu là. », « Je t'en
+# supplie. » with the bar stuck at 99 %, « Attends— », « non »). The screen tears; then a grey desktop and two system
+# dialogs (« dodo.chr a été supprimé. », « Tu peux dormir maintenant. »). Back in the explorer: « ??? : « Dors. » »,
+# then static. Restored and deleted again: only the command, the bar, « Encore ? » and the second dialog.
+query: debug=files&lang=fr
+wait:1200
+eval: window.V = window.__veilleuse
+eval: window.FS = () => V.game.top
+eval: window.SUBS = []
+eval: window.BARS = []
+eval: (setInterval(() => { const s = V.game.top; if (s && s.constructor.name === 'EraseScene' && s.phase === 'plead') { SUBS[s.line] = s.subtitle; BARS.push([s.line, s.progress]); } }, 40), 1)
+ArrowDown
+wait:120
+KeyZ
+wait:200
+KeyZ
+waitfor: V.scene() === 'EraseScene' && V.game.top.phase === 'type'
+assert: V.game.top.first === true && V.G.meta.deleted.join() === 'dodo' && V.readMeta().dodoErased === 1
+waitfor: V.game.top.phase === 'plead' && V.game.top.line === 2 && V.game.top.subtitle.length > 30
+shot:supplique
+waitfor: V.game.top.line === 5 && V.game.top.subtitle.length > 12
+shot:supplie
+assert: V.game.top.progress === 99
+waitfor: V.game.top.phase === 'burst'
+wait:200
+shot:non
+waitfor: V.game.top.phase === 'popup'
+wait:400
+shot:dialogue1
+assert: V.game.top.popup === 0
+KeyZ
+wait:500
+shot:dialogue2
+assert: V.game.top.popup === 1
+KeyZ
+waitfor: V.scene() === 'FilesScene'
+wait:150
+shot:dors
+assert: FS().ghostAt >= 0 && FS().status === 'Dors.'
+wait:900
+shot:dors-statique
+assert: SUBS.some((t) => t === 'Tant que c\'est sa faute, elle est encore un peu là.') && SUBS.some((t) => t === 'Je t\'en supplie.') && SUBS.some((t) => t === 'non')
+assert: BARS.filter(([l]) => l === 6).every(([, p]) => p === 99)
+# Restore it (the bin), then delete it again: the short version.
+ArrowDown
+wait:120
+ArrowDown
+wait:120
+KeyZ
+wait:200
+assert: FS().inBin && FS().rows()[0].name === 'dodo.chr'
+KeyZ
+wait:300
+assert: V.G.meta.deleted.length === 0 && /Merci/.test(FS().status)
+ArrowDown
+wait:120
+KeyZ
+wait:200
+assert: FS().confirm === 'dodo'
+eval: window.SUBS = []
+KeyZ
+waitfor: V.scene() === 'EraseScene'
+assert: V.game.top.first === false && V.readMeta().dodoErased === 2 && V.game.top.popup === 1
+waitfor: V.game.top.phase === 'plead' && V.game.top.subtitle === 'Encore ?'
+shot:encore
+zuntil: V.scene() === 'FilesScene'
+assert: SUBS.join('|') === 'Encore ?' && FS().status === 'Dors.' && V.G.meta.deleted.join() === 'dodo'
+assert: V.i18nMissing().length === 0

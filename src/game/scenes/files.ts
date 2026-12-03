@@ -5,11 +5,14 @@ import { game, type Scene } from '../../engine/game';
 import { hits, input } from '../../engine/input';
 import { tf, tr } from '../../i18n';
 import { deleteFile, isDeleted, restoreFile, type CharFile } from '../files';
+import { G, writeMeta } from '../state';
+import { EraseScene } from './erase';
 
 /*
  * « Fichiers » (title screen, after a first ending): the characters' files, in an old file explorer. dodo.chr,
  * mina.chr and maman.chr can be deleted (they go to the bin, where they can be restored); noa.chr is in use. While
- * dodo.chr is there, Dodo has something to say about it. What a deletion changes in the game: src/game/files.ts.
+ * dodo.chr is there, Dodo has something to say about it; deleting him is a scene of its own (scenes/erase.ts), after
+ * which a last word shows under « ??? » and goes to static. What a deletion changes in the game: src/game/files.ts.
  */
 
 type File = 'noa' | CharFile;
@@ -34,6 +37,12 @@ const DODO = {
 const BOX = { x: 30, y: 14, w: 260, h: 152 };
 const ROW_H = 13;
 
+/** A word gone to static: the same length, letters only. */
+const staticOf = (s: string): string => {
+  let i = 0;
+  return [...s].map((ch) => (/[\p{L}\p{N}]/u.test(ch) ? ['▓', '█', '░'][i++ % 3]! : ch)).join('');
+};
+
 const binned = (): Array<{ file: File; name: string; size: string }> => FILES.filter((f) => f.file !== 'noa' && isDeleted(f.file));
 
 export class FilesScene implements Scene {
@@ -45,6 +54,8 @@ export class FilesScene implements Scene {
   /** The status line (already translated), and whether Dodo is the one speaking. */
   private status = '';
   private statusDodo = false;
+  /** When the last word after Dodo's deletion appeared (-1: none): legible for a moment, then static. */
+  private ghostAt = -1;
 
   constructor() {
     if (!isDeleted('dodo')) this.dodo(DODO.open);
@@ -58,11 +69,13 @@ export class FilesScene implements Scene {
   private say(text: string): void {
     this.status = text;
     this.statusDodo = false;
+    this.ghostAt = -1;
   }
 
   private dodo(line: string): void {
     this.status = tr(line);
     this.statusDodo = true;
+    this.ghostAt = -1;
   }
 
   update(): void {
@@ -136,6 +149,18 @@ export class FilesScene implements Scene {
     const dodoThere = !isDeleted('dodo');
     deleteFile(f);
     this.confirm = null;
+    if (f === 'dodo') {
+      // The memory is written first: the scene changes nothing if the game is closed halfway.
+      const first = !G.meta.dodoErased;
+      G.meta.dodoErased = (G.meta.dodoErased || 0) + 1;
+      writeMeta(G.meta);
+      this.say('');
+      void EraseScene.play(first).then(() => {
+        this.say(tr('Dors.'));
+        this.ghostAt = this.t;
+      });
+      return;
+    }
     audio.sfx('erase');
     if (dodoThere && f === 'mina') this.dodo(DODO.mina);
     else if (dodoThere && f === 'maman') this.dodo(DODO.maman);
@@ -175,8 +200,8 @@ export class FilesScene implements Scene {
     if (this.status) {
       g.fillStyle = '#0b0710';
       g.fillRect(x + 3, sy - 3, w - 6, 28);
-      const jitter = this.statusDodo && this.t % 50 < 3 ? 1 : 0;
-      const text = this.statusDodo ? tf('dodo.chr : « {0} »', this.status) : this.status;
+      const jitter = (this.statusDodo || this.ghostAt >= 0) && this.t % 50 < 3 ? 1 : 0;
+      const text = this.ghostAt >= 0 ? tf('??? : « {0} »', this.t - this.ghostAt < 40 ? this.status : staticOf(this.status)) : this.statusDodo ? tf('dodo.chr : « {0} »', this.status) : this.status;
       drawWrapped(g, text, x + 7 + jitter, sy, w - 14, { color: this.statusDodo ? '#fffaf2' : '#b7aab8', lineHeight: 11 });
     }
     const by = y + h - 11;

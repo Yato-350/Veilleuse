@@ -8,6 +8,7 @@ import { world } from '../overworld/world';
 import { G, maxHp } from '../state';
 import { translated } from '../../i18n';
 import { setPageTitle } from '../meta';
+import { GazeScene } from '../scenes/gaze';
 import { CountingScene, type SheepRound } from '../scenes/sheepcount';
 import { dateLabel, PhoneScene, type PhoneCall, type PhoneContact, type PhoneMessage, type PhoneReply } from '../scenes/phone';
 import { enterDream, phoneDelete, REAL, realPhase } from './common';
@@ -32,6 +33,7 @@ import { inBed, leoThread, mamanThread, PHONE_CLOCK, shortDate } from './real';
  *   i3_porte         the bedroom door opened by itself (after the « Mina 🐑 » thread, the call log and the photo)
  *   i3_placard       the hall cupboard; i3_sac_ouvert: the bag unzipped; i3_sac_<objet>: couronne, chaussons,
  *                    bracelet, telephone; i3_sac: the polaroid (T2) at the bottom of the bag
+ *   i3_regard        2.2+: the bedroom seen by Dodo, red boxes on what he watches (scenes/gaze.ts), before his words
  *   i3_fin           « Tu vois ? Tu reviens toujours. » — Noa went back to sleep (chapter 4)
  * Flags (i4_*, Interlude IV):
  *   i4_armoire       the open wardrobe; i4_mots: the forty-one fridge notes in the shoe box; i4_boite: the nightlight's
@@ -222,6 +224,12 @@ async function lastWordIII(d: Director): Promise<void> {
       await d.say('Tu reviens toujours.', undefined, { voice: 'noa' });
       await d.wait(30);
     } else {
+      // 2.2+: first, the bedroom through his eyes (scenes/gaze.ts).
+      if (!flag('i3_regard')) {
+        d.set('i3_regard');
+        await GazeScene.play();
+        await d.wait(20);
+      }
       d.sfx('static', { vol: 0.15, pitch: 1.2 });
       await d.wait(30);
       await d.say('Tu vois ?', 'dodoreel');

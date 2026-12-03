@@ -264,6 +264,30 @@ export class WorldScene implements Scene {
     return { x: w.x * TILE, y: w.y * TILE, w: (w.w ?? 1) * TILE, h: (w.h ?? 1) * TILE };
   }
 
+  /**
+   * Where a visible entity (a prop id, « player »…) is drawn on screen now: its sprite's rectangle, or its box when it
+   * has no sprite. For overlays that point at things (scenes/gaze.ts). null when it is not on this map.
+   */
+  screenRect(id: string): Rect | null {
+    const e = this.entities.find((o) => o.id === id && o.visible);
+    if (!e) return null;
+    const cx = Math.round(this.camX);
+    const cy = Math.round(this.camY);
+    const s = e.currentSprite();
+    if (!s) {
+      const b = e.box;
+      return { x: Math.round(b.x - cx), y: Math.round(b.y - cy), w: b.w, h: b.h };
+    }
+    const sx = Math.round(e.x - cx + e.ox);
+    const sy = Math.round(e.y - cy + e.oy - e.z);
+    return { x: sx - s.ax, y: sy - s.ay, w: s.w, h: s.h };
+  }
+
+  /** A map tile's rectangle on screen now (tile coordinates). */
+  tileScreenRect(tx: number, ty: number, tw = 1, th = 1): Rect {
+    return { x: tx * TILE - Math.round(this.camX), y: ty * TILE - Math.round(this.camY), w: tw * TILE, h: th * TILE };
+  }
+
   snapCamera(): void {
     const t = this.cameraGoal();
     this.camX = t.x;

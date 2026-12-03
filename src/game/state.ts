@@ -163,6 +163,8 @@ export interface Meta {
   metaVersion: number;
   /** Characters' files deleted from the title screen (« Fichiers », after a first ending): src/game/files.ts. */
   deleted: string[];
+  /** How many times dodo.chr was deleted: the first time, he pleads all the way (scenes/erase.ts); then, a line. */
+  dodoErased: number;
 }
 
 /** The three answers to « Laquelle est vraie ? » (the player's choice: the game never says which one is right). */
@@ -182,6 +184,7 @@ export function newMeta(): Meta {
     newGames: 0,
     deaths: 0,
     deleted: [],
+    dodoErased: 0,
     endings: [],
     firstPlay: Date.now(),
     lastPlay: Date.now(),

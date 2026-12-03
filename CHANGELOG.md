@@ -13,6 +13,15 @@ Toutes les évolutions notables du projet. Format inspiré de [Keep a Changelog]
   l'écran. Nouvelle musique `manege`.
 - **La paroi cousue** (la couture, chapitre 6) : le même morse, cousu à hauteur d'enfant, en gros plan pour le
   recopier. C'est Mina : « GARDE LA PILE » (en anglais, « KEEP THE BATTERY »).
+- **Le regard de Dodo** (Interlude III, retour au lit) : neuf secondes, la chambre vue par la peluche. « ● REC », un
+  viseur, et des cadres rouges sur ce qu'il surveille : la veilleuse (« PILE 3 % »), la fenêtre (« AUBE ? », barrée :
+  « NON »), la porte (« SORTIE », barrée : « PAS DE SORTIE »), le téléphone (« 0:41 »), la photo (« QUI ? »),
+  l'horloge (« TOUJOURS LA NUIT »), puis Noa (« SOMMEIL 99 % », « EN SÉCURITÉ ») et le prénom du joueur : « … AUSSI. »
+  En friture si `dodo.chr` est supprimé ; jamais après la fin secrète.
+- **L'effacement de Dodo** (« Fichiers ») : la première fois que `dodo.chr` est supprimé, la commande se tape, la
+  barre se remplit, et Dodo, pendu à six fils rouges au-dessus de deux yeux-boutons géants, supplie jusqu'au bout
+  pendant que les fils cassent. Puis « dodo.chr a été supprimé. » et « Tu peux dormir maintenant. ». Les fois
+  suivantes, une seule réplique. Sans clignotement rapide ; avec « Réduire les flashs », un fondu au noir.
 - Débogage : `?debug=manege` (et `&calm=1` pour la version sans flashs).
 
 ### Corrigé

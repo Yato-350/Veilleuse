@@ -14,3 +14,4 @@ zuntil: V.dialogue.choices
 assert: SAW('Il ne dit rien.') && !SAW('Tu vois ?') && BY('Tu reviens toujours.')[0] === '' && BY('Tu reviens toujours.')[1] === 'noa'
 choose:0
 zuntil: V.G.state.chapter === 4
+assert: !V.G.state.flags.i3_regard

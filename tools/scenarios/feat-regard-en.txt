@@ -1,0 +1,14 @@
+# Le regard de Dodo in English (scenes/gaze.ts): the same boxes, translated (« BATTERY 3 % », « DAWN? » → « NO »,
+# « EXIT » → « NO EXIT », « ALWAYS NIGHT », « SLEEP 99 % », « SAFE »), the player's name (« SAM TOO. »).
+query: debug=script&name=interlude3_fin&lang=en
+wait:800
+eval: window.V = window.__veilleuse
+eval: (V.G.state.playerName = 'Sam', 1)
+eval: window.LABELS = new Set()
+eval: (setInterval(() => { const s = V.game.top; if (s && s.constructor.name === 'GazeScene') for (const l of s.labels()) LABELS.add(l); }, 40), 1)
+zuntil: V.scene() === 'GazeScene'
+waitfor: V.game.top.t >= 540
+shot:toi
+assert: ['BATTERY 3 %', 'DAWN?', 'NO', 'EXIT', 'NO EXIT', '0:41', 'WHO?', 'ALWAYS NIGHT', 'NOA', 'SLEEP 99 %', 'SAFE', 'SAM TOO.'].every((l) => LABELS.has(l))
+waitfor: V.scene() !== 'GazeScene'
+assert: V.i18nMissing().length === 0

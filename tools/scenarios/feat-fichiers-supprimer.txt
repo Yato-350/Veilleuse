@@ -1,6 +1,7 @@
 # « Fichiers » (title screen, after a first ending): the player deletes dodo.chr from the file explorer. Dodo talks
 # while his file is there (« Qu'est-ce que tu cherches là-dedans ? », « Tu ne peux pas m'effacer. »); noa.chr is in
-# use. The deletion is written to the memory; restoring the file from the bin brings him back (« …Merci. »). Back on
+# use. The deletion is written to the memory (then Dodo pleads: scenes/erase.ts); restoring the file from the bin brings
+# him back (« …Merci. »). Back on
 # the title screen, the menu holds « Fichiers ». What a deletion changes in the game: feat-fichiers-dodo-efface.
 query: debug=files&lang=fr
 wait:1200
@@ -18,8 +19,11 @@ wait:200
 assert: FS().confirm === 'dodo' && /Je suis dans tous les autres/.test(FS().status)
 shot:confirmer
 KeyZ
-wait:300
-assert: V.G.meta.deleted.join() === 'dodo' && V.readMeta().deleted.join() === 'dodo' && FS().rows().length === 4
+# 2.2+: deleting Dodo is a scene of its own (feat-fichiers-effacement); the memory is written before it starts.
+waitfor: V.scene() === 'EraseScene'
+assert: V.G.meta.deleted.join() === 'dodo' && V.readMeta().deleted.join() === 'dodo' && V.readMeta().dodoErased === 1
+zuntil: V.scene() === 'FilesScene'
+assert: FS().rows().length === 4 && FS().ghostAt >= 0 && FS().status === 'Dors.'
 assert: FS().rows()[3].name === 'Corbeille (1)'
 # Mina, with Dodo gone: no comment from him any more.
 KeyZ
