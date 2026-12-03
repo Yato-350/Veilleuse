@@ -113,6 +113,8 @@ const COUTURE: MapDef = {
     SPOT(6, 3, C6.slitLight, { light: { r: 22, color: '#fff3b0', dy: -12 } }),
     SPOT(3, 3, C6.seamFabric),
     SPOT(10, 3, C6.seamFabric),
+    // 2.2+: Mina's message in red stitches (story/chapter6.ts morseWall).
+    WALL('prop_c6_points', 8, 3, -12, { script: C6.morseWall }),
     P('prop_c6_fil_pendu_1', 11, 5, { solid: false, oy: -10, frames: ['prop_c6_fil_pendu_1', 'prop_c6_fil_pendu_2'], frameSpeed: 44, script: C6.coutureThread }),
     SPOT(10, 9, C6.coutureDrip),
     FLAT('prop_c6_tache', 3, 8, { w: 2, script: C6.ouateStain }),

@@ -1056,9 +1056,26 @@ Les parois répètent en boucle, au ralenti, « …fais de beaux rêves ».
 
 **Rythme**
 
-1. **Carte de chapitre**, au stylo et au fil rouge : « Il fait toujours nuit. »
-2. **La couture**. « Entre. Tu as toujours voulu savoir ce qu'il y a dedans. » Puis **T7** (§2.8).
-3. **La ouate et les bocaux.** Des étagères de bocaux, de « Nuit 1 » à « Nuit 364 ». Les étiquettes racontent les
+1. **La chute : le manège de Dodo (2.2).** Noa tombe dans le noir. Un fil rouge descend, une goutte tombe. Puis la
+   berceuse, en mineur, sur une boîte à rythmes : au centre, la tête de Dodo change de visage à chaque temps. Il y a
+   douze visages : le rire, le regard en coin, le sourire cousu trop large, les yeux-boutons, la bouche cousue, les
+   larmes, le cri, le cyclope, le vide, des mains d'enfant sur les yeux, et des trous d'où sort le rembourrage.
+   - Autour tournent deux manèges en sens contraire : des moutons aux yeux rouges, puis des bobines, des boutons et
+     des gribouillis. Des mains d'enfant passent.
+   - Trois fois, tout s'éteint et un mot en morse s'allume au fil rouge sur le noir : « GARDE », « LA », « PILE ».
+   - La musique s'arrête net, la tête s'effondre, le cœur bat.
+   - Une seule fois par partie (`c6_manege`). Avec « Réduire les flashs », pas de noirs : les visages se fondent
+     l'un dans l'autre et le morse reste discret en bas de l'écran.
+   - Si `dodo.chr` est supprimé, la tête se brouille comme son sprite.
+2. **Carte de chapitre**, au stylo et au fil rouge : « Il fait toujours nuit. »
+3. **La couture**. « Entre. Tu as toujours voulu savoir ce qu'il y a dedans. » Puis **T7** (§2.8).
+
+   **La paroi cousue (2.2).** Sur l'envers du tissu, à hauteur d'enfant, des points et des traits cousus au fil
+   rouge, en trois groupes. On les voit en gros plan, un mot par ligne, assez gros pour les recopier : le même morse
+   que pendant la chute. Si on a vu le manège : « Les mêmes points que dans le noir, pendant que tu tombais. » C'est
+   Mina qui dit, sans le dire tout haut, d'épargner la **Pile** (le mot « garder », voir les ennemis). La fin secrète
+   en dépend. En anglais, le message devient « KEEP THE BATTERY ».
+4. **La ouate et les bocaux.** Des étagères de bocaux, de « Nuit 1 » à « Nuit 364 ». Les étiquettes racontent les
    boucles passées avec un humour noir :
    - « Nuit 40 : il a gravé M + N sur un banc. »
    - « Nuit 212 : il a frappé Madame Lune. Nuit 213 : il s'est excusé. »
@@ -1075,16 +1092,16 @@ Les parois répètent en boucle, au ralenti, « …fais de beaux rêves ».
    peu. Le dernier s'ouvre tout seul sur un œil-bouton gros comme un poing. Dodo, depuis le coton : « Tu voulais
    savoir ce qu'il y a dedans. » Les paquets restent où ils sont tombés. C'est du gore sur le jouet (Dodo lui-même),
    jamais sur les enfants.
-4. **La boîte à musique : le cœur de Dodo.**
+5. **La boîte à musique : le cœur de Dodo.**
    - Un cylindre de boîte à musique dont les dents de métal sont des **dents de lait**, celles de Noa. Légende de
      famille : « La petite souris les a confiées au mouton. »
    - Énigme de rythme (moteur du comptage des moutons) : remettre les dents manquantes au passage du peigne.
    - Une fois complète, la berceuse joue **en entier pour la première fois du jeu**. Dodo, plus doux : « Elle la
      chantait. Maman. Dans le fauteuil. Quarante et une fois. »
-5. **Le couloir des 41 portes** : T8, avec le choix « Laquelle est vraie ? ». Puis les yeux-boutons et la fenêtre
+6. **Le couloir des 41 portes** : T8, avec le choix « Laquelle est vraie ? ». Puis les yeux-boutons et la fenêtre
    sur 3 h 38. Rencontre unique avec la **Pile**.
-6. **Le seuil de la voix** : T9, la Petite au Bonnet.
-7. **Combat final** contre Dodo, puis le choix, puis le réveil au final (ou une fin).
+7. **Le seuil de la voix** : T9, la Petite au Bonnet.
+8. **Combat final** contre Dodo, puis le choix, puis le réveil au final (ou une fin).
 
 **Ennemis**
 
@@ -1305,6 +1322,8 @@ restent rares, une fois chacun, et suivent les limites du § 6.1.
 - L'œil-bouton qui balance.
 - Les coutures de Dodo qui s'ouvrent sur du rembourrage gris.
 - Le coton qui respire, et le rembourrage rouge qui tombe du plafond, l'œil-bouton dedans (2.2).
+- Le manège : la tête de Dodo qui change de visage à chaque temps, des mains d'enfant sur ses yeux, et le morse au
+  fil rouge qui s'allume dans le noir (2.2).
 - Les coups dans le noir, et les faux coups.
 - Les couleurs qui mentent.
 - *Contrepoint* : la berceuse entière ; le visage dessiné ; « On a le droit. »

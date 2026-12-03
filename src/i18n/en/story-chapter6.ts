@@ -96,6 +96,11 @@ export const STORY_CHAPTER6: Record<string, string> = {
   'Le long des parois, des étagères. Sur les étagères, des bocaux. Des centaines de bocaux, avec des étiquettes écrites au stylo bille.': 'Along the walls, shelves. On the shelves, jars. Hundreds of jars, with labels written in ballpoint.',
   'Ton écriture.': 'Your handwriting.',
   'Mes conserves.': 'My preserves.',
+  // Dodo's carousel (2.2+): Mina's message in Morse, in the dark of the fall and sewn on the wall of the seam.
+  'Garde la pile': 'Keep the battery',
+  'Sur l\'envers du tissu, à hauteur d\'enfant, des points et des traits cousus au fil rouge.': 'On the back of the fabric, at a child\'s height, dots and dashes sewn in red thread.',
+  'Trois groupes. Quelqu\'un a voulu dire quelque chose, sans le dire tout haut.': 'Three groups. Someone wanted to say something without saying it out loud.',
+  'Les mêmes points que dans le noir, pendant que tu tombais.': 'The same dots as in the dark, while you were falling.',
   // The cotton breathes (2.2): the low cave of the wadding.
   'Ça respire.': 'It\'s breathing.',
   'Tout le coton, autour de toi, se gonfle et retombe. Comme une poitrine.': 'All the cotton around you swells and sinks back. Like a chest.',

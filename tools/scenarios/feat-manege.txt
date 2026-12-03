@@ -1,0 +1,19 @@
+# Le manège de Dodo (2.2+, scenes/carousel.ts; the author's references: a face changing on every beat inside a turning
+# ring, hidden Morse in black frames): the fall into Dodo. A red thread comes down; then, on « manege » (the lullaby in
+# minor, 120 BPM), Dodo's head between two rings turning opposite ways, a new face on every beat — all twelve of them —
+# and three black frames with a word of Morse each (beats 11, 19, 27: « GARDE », « LA », « PILE »). The music stops
+# dead, the face comes back, looks, and everything falls into the middle.
+query: debug=manege&lang=fr
+eval: window.V = window.__veilleuse
+eval: (async () => { window.AU = (await import('/src/engine/audio.ts')).audio; return 1; })()
+eval: (window.FACES = new Set(), window.FLASHES = new Set(), window.MUSIC = new Set(), 1)
+eval: (setInterval(() => { const s = V.game.top; if (s && s.constructor.name === 'CarouselScene' && s.beat >= 0) { FACES.add(s.face); if (s.flashing) FLASHES.add(s.beat); MUSIC.add(AU.currentMusic); } }, 25), 1)
+waitfor: V.scene() === 'CarouselScene' && V.game.top.beat === 4
+wait:100
+shot:sourire
+waitfor: V.game.top.flashing
+shot:morse
+waitfor: V.game.top.beat >= 20
+waitfor: V.scene() !== 'CarouselScene'
+assert: FACES.size === 12 && [...FLASHES].sort((a, b) => a - b).join(',') === '11,19,27' && MUSIC.has('manege')
+assert: AU.currentMusic !== 'manege'

@@ -14,6 +14,7 @@ import type { Director } from '../director';
 import type { Entity } from '../overworld/entity';
 import type { Script } from '../overworld/types';
 import { world } from '../overworld/world';
+import { CarouselScene, MorseCloseUp } from '../scenes/carousel';
 import { CountingScene } from '../scenes/sheepcount';
 import { G, maxHp, writeMeta, type CallAnswer } from '../state';
 import { dialogue } from '../ui/dialogue';
@@ -276,6 +277,14 @@ class ThreadCard implements Scene {
 export async function start(d: Director): Promise<void> {
   G.state.chapter = 6;
   G.state.party = [];
+  // 2.2+: the fall into Dodo — his faces, one per beat, on the lullaby (scenes/carousel.ts).
+  if (!flag('c6_manege')) {
+    d.set('c6_manege');
+    await CarouselScene.play();
+  }
+  // The card draws its own page: never under the black that the fall leaves (fallInto fades out, and the card used to
+  // play in the dark).
+  fx.setFade(0);
   await ThreadCard.show();
   fx.setFade(1, '#1f170f');
   d.load('couture', 'chute');
@@ -339,6 +348,15 @@ export const seamFabric: Script = looks('tissu', [
   ['L\'envers du tissu. La trame est grosse, rêche, comme de la toile de jute.', 'Des touffes de laine passent au travers. C\'est la peau de Dodo, vue de dedans.'],
   'Sur la trame, au feutre, à l\'envers, des lettres qu\'on lit en miroir : « DODO — à Noa ».',
 ]);
+/**
+ * 2.2+: Mina's message, sewn on the wall of the landing at a child's height — the dots and dashes that flashed in the
+ * dark during the fall (scenes/carousel.ts): « GARDE LA PILE », shown close up, big enough to be copied down.
+ */
+export const morseWall: Script = async (d) => {
+  await tell(d, ['Sur l\'envers du tissu, à hauteur d\'enfant, des points et des traits cousus au fil rouge.', 'Trois groupes. Quelqu\'un a voulu dire quelque chose, sans le dire tout haut.']);
+  await MorseCloseUp.show();
+  if (flag('c6_manege')) await tell(d, 'Les mêmes points que dans le noir, pendant que tu tombais.');
+};
 export const coutureDrip: Script = look(['Le coton est trempé, ici. Il colle aux semelles.', 'Quand tu soulèves le pied, ça fait un bruit de baiser mouillé.']);
 export const coutureThread: Script = look('Un fil rouge pend du plafond. Il frémit, comme si quelqu\'un tirait dessus, très loin, à l\'autre bout.');
 export const coutureTuft: Script = looks('touffe_couture', [
@@ -1828,9 +1846,9 @@ const AFTER_CALL = { ...AFTER_BOX, c6_couloir: true, c6_fourche: true, c6_ecoute
 
 /** Scripts runnable with ?debug=script&name=… (&coton=N: sheep emptied in chapter 4, the Bourres of the wadding). */
 export const DEBUG: Record<string, Script> = {
-  /** The whole chapter, from the card. */
+  /** The whole chapter, from the card (&manege=1: from the fall, Dodo's carousel first). */
   chapter6: async (d) => {
-    setup({});
+    setup(param('manege') === '1' ? {} : { c6_manege: true });
     await start(d);
   },
   /** The hollow of the seam: T7 (the DODO / NOA switch, the real flashback). */

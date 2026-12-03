@@ -1472,6 +1472,32 @@ export const TRACKS: Record<string, Track> = {
       ch('hat', drums('x . x . x . x . x . x . x . x .', 16), { vol: 0.08 }),
     ],
   },
+
+  /**
+   * Le manège (2.2+, scenes/carousel.ts): the fall into Dodo. The lullaby in C harmonic minor on the music box, a
+   * heartbeat on every beat (one face per beat, 30 frames at 120 BPM), the tick of a carousel on the off-beats, the
+   * bell an octave up and out of tune on the first note of each bar. 8 bars of 4/4: 16 seconds, stopped by the scene.
+   */
+  manege: {
+    bpm: 120,
+    stepsPerBeat: 2,
+    vol: 0.72,
+    channels: [
+      ch('musicbox', toHarmonicMinor(LULLABY_44_A), { vol: 0.32, reverb: 0.45, detune: -20 }),
+      ch(
+        'bell',
+        toHarmonicMinor(LULLABY_44_A)
+          .split(' | ')
+          .map((bar) => transpose(bar.split(/\s+/)[0]!, 12) + ' ' + rest(7))
+          .join(' | '),
+        { vol: 0.07, reverb: 0.6, detune: 35 },
+      ),
+      ch('organ', padLine(['Cm', 'G', 'G#', 'G', 'Cm', 'G', 'G7', 'Cm'], 3, 8), { vol: 0.06, detune: -12 }),
+      ch('bass', figure(['Cm', 'G', 'G#', 'G', 'Cm', 'G', 'G7', 'Cm'], 2, 'R - - - 5 - - -'), { vol: 0.42 }),
+      ch('kick', drums('X . x . X . x .', 8), { vol: 0.5 }),
+      ch('hat', drums('. x . x . x . x', 8), { vol: 0.06 }),
+    ],
+  },
 };
 
 

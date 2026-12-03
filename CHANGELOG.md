@@ -2,6 +2,23 @@
 
 Toutes les évolutions notables du projet. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Non publié]
+
+### Ajouté
+- **Le manège de Dodo** (chute dans le chapitre 6, une fois par partie) : dans le noir, la tête de Dodo change de
+  visage à chaque temps de la berceuse, en mineur, sur une boîte à rythmes (douze visages : rire, cri, cyclope,
+  bouche cousue, mains d'enfant sur les yeux, trous d'où sort le rembourrage…). Deux manèges tournent autour : des
+  moutons aux yeux rouges, des bobines, des boutons et des gribouillis. Trois fois, tout s'éteint sur un mot en morse
+  au fil rouge. Avec « Réduire les flashs », pas de noirs : les visages se fondent et le morse reste en bas de
+  l'écran. Nouvelle musique `manege`.
+- **La paroi cousue** (la couture, chapitre 6) : le même morse, cousu à hauteur d'enfant, en gros plan pour le
+  recopier. C'est Mina : « GARDE LA PILE » (en anglais, « KEEP THE BATTERY »).
+- Débogage : `?debug=manege` (et `&calm=1` pour la version sans flashs).
+
+### Corrigé
+- La carte du chapitre 6 restait dans le noir après la vraie chute de la fin du chapitre 5 : on ne voyait que le
+  noir jusqu'à la première carte.
+
 ## [2.2.0] — 2026-11
 
 La suite des retours de l'auteur : des fichiers à supprimer, cinq sauvegardes, la salle de bain, la faim, de la

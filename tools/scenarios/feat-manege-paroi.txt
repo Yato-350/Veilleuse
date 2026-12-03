@@ -1,0 +1,23 @@
+# Mina's message sewn on the wall of the landing (2.2+, story/chapter6.ts morseWall): red stitches on the back of the
+# fabric; looked at, a close-up of the stitches, one word per row: the dots and dashes of « KEEP THE BATTERY » (in
+# English: the message follows the language); then — after the carousel — « The same dots as in the dark ». Played in
+# English.
+query: debug=map&map=couture&spawn=chute&chapter=6&flags=c6_intro,c6_manege&lang=en
+god
+wait:1200
+eval: window.V = window.__veilleuse
+eval: window.TXT = () => { const D = V.dialogue; return D.busy ? (D.pages[D.pageIdx]?.lines || []).map((l) => l.map((c) => c.ch).join('')).join(' ') : ''; }
+eval: window.SEEN = []
+eval: (setInterval(() => { const t = TXT(); if (t && SEEN[SEEN.length - 1] !== t) SEEN.push(t); }, 50), 1)
+eval: window.SAW = (s) => SEEN.some((t) => t.includes(s))
+auto
+go:8/4
+ArrowUp:120
+KeyZ
+zuntil: V.scene() === 'MorseCloseUp'
+wait:600
+shot:paroi
+assert: V.game.top.words.join(' ') === 'KEEP THE BATTERY' && SAW('dots and dashes sewn in red thread')
+auto
+assert: SAW('The same dots as in the dark') && V.scene() === 'WorldScene'
+assert: V.i18nMissing().length === 0

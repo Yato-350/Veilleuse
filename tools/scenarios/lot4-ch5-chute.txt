@@ -1,6 +1,7 @@
 # Lot 4 (chapter 6 world): chapter 5 falls into chapter 6. La Vitre spared, the souvenir, the fall through Dodo's seam
-# (chapter5.theFall → fallInto(d, 6)): no waking up, the card « Chapitre 6 — Le Ventre de Dodo », then the landing in
-# the seam (map couture, chapter 6, the autosave of the new chapter).
+# (chapter5.theFall → fallInto(d, 6)): no waking up; Dodo's carousel (2.2+, scenes/carousel.ts), then the card
+# « Chapitre 6 — Le Ventre de Dodo » — on screen, not under the black the fall leaves (it used to play in the dark) —
+# then the landing in the seam (map couture, chapter 6, the autosave of the new chapter).
 query: debug=script&name=chapter5_visite&lang=fr
 god
 wait:1500
@@ -37,6 +38,13 @@ auto
 assert: window.__veilleuse.G.state.flags.c5_vitre === 'epargnee'
 assert: window.__veilleuse.G.state.souvenirs.includes('vitre')
 assert: window.__veilleuse.G.state.flags.c5_fin
+waitfor: window.__veilleuse.scene() === 'CarouselScene'
+waitfor: window.__veilleuse.game.top.beat >= 16
+shot:manege
+waitfor: window.__veilleuse.scene() === 'ThreadCard'
+wait:1500
+assert: (async () => (await import('/src/engine/fx.ts')).fx.fadeAlpha === 0)()
+shot:carte
 zuntil: window.__veilleuse.G.state.chapter === 6 && window.__veilleuse.world.map && window.__veilleuse.world.map.id === 'couture'
 wait:2000
 shot:atterrissage

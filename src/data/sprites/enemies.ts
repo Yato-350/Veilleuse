@@ -1321,6 +1321,239 @@ function dodo(f: number, dark: boolean): string {
   return p.toString();
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// Le manège de Dodo (2.2+, scenes/carousel.ts): the fall into Dodo, his head at the centre of a ring of counted sheep,
+// another face on every beat. Each face is Dodo's own head (dodo()) with its features wiped and drawn again.
+// ---------------------------------------------------------------------------------------------------------------------
+
+export const DODO_FACES = ['neutre', 'rire', 'regard', 'sourire', 'boutons', 'cousu', 'larmes', 'cri', 'cyclope', 'vide', 'mains', 'trous'] as const;
+export type DodoFace = (typeof DODO_FACES)[number];
+
+const BUTTON_EYE = `
+  .kkkk.
+  kKKKKk
+  kKfKKk
+  kKKKKk
+  kKKKKk
+  .kkkk.
+`;
+const SMALL_BUTTON = `
+  .kk.
+  kKfk
+  kKKk
+  .kk.
+`;
+
+function dodoFace(face: DodoFace): string {
+  const p = Pix.of(dodo(0, false));
+  if (face === 'neutre') return p.toString();
+  const cx = 32;
+  const fy = 31;
+  // Wipe the features (eyes, cheeks, smile), not the outline of the face nor the shade of its rim.
+  for (let y = fy - 7; y <= fy + 9; y++)
+    for (let x = cx - 14; x <= cx + 14; x++) {
+      const nx = (x + 0.5 - cx) / 13.2;
+      const ny = (y + 0.5 - fy) / 10.4;
+      if (nx * nx + ny * ny > 1) continue;
+      const c = p.get(x, y);
+      if ('kKfpP'.includes(c) || (c === 'G' && y >= fy + 3 && y <= fy + 5 && Math.abs(x - cx) <= 3)) p.set(x, y, 'g');
+    }
+  const L = cx - 10;
+  const R = cx + 4;
+  const E = fy - 5;
+  const cheeks = (): void => void p.stamp('pPp\npPp', cx - 13, fy + 3).stamp('pPp\npPp', cx + 10, fy + 3);
+  switch (face) {
+    case 'rire':
+      // Eyes shut with laughing, mouth open.
+      p.stamp('.kkkk.\nk....k', L, E + 2).stamp('.kkkk.\nk....k', R, E + 2);
+      p.stamp('kkkkk\nkRrRk\n.kkk.', cx - 2, fy + 3);
+      cheeks();
+      break;
+    case 'regard':
+      // Looking aside, the little smile gone flat.
+      p.stamp(BUTTON_EYE, L, E).stamp(BUTTON_EYE, R, E);
+      p.set(L + 2, E + 2, 'K').set(R + 2, E + 2, 'K').set(L + 4, E + 3, 'f').set(R + 4, E + 3, 'f');
+      p.stamp('GGGGG', cx - 2, fy + 4);
+      break;
+    case 'sourire':
+      // The button eyes, and a grin stitched far too wide, all teeth.
+      p.stamp(BUTTON_EYE, L, E).stamp(BUTTON_EYE, R, E);
+      p.stamp(
+        `
+        k.............k
+        .kkkkkkkkkkkkk.
+        .kwkwkwkwkwkwk.
+        ..kkkkkkkkkkk..
+        `,
+        cx - 7,
+        fy + 2,
+      );
+      break;
+    case 'boutons':
+      // Buttons everywhere a face could look from.
+      for (const [x, y] of [
+        [L, E],
+        [R + 1, E - 1],
+        [cx - 3, E + 2],
+        [cx - 12, fy + 1],
+        [cx + 7, fy + 2],
+        [cx - 6, fy + 4],
+        [cx + 2, fy + 5],
+      ] as const)
+        p.stamp(SMALL_BUTTON, x, y);
+      break;
+    case 'cousu':
+      // Eyes sewn shut with red crosses, the mouth stitched closed.
+      for (const x of [L, R]) p.stamp('R...R\n.R.R.\n..R..\n.R.R.\nR...R', x, E);
+      p.stamp('k.k.k.k.k\nRkRkRkRkR\nk.k.k.k.k', cx - 4, fy + 3);
+      break;
+    case 'larmes':
+      // The button eyes cry ink down to the chin; the smile has turned over.
+      p.stamp(BUTTON_EYE, L, E).stamp(BUTTON_EYE, R, E);
+      for (const x of [L + 2, R + 3]) for (let y = E + 6; y <= fy + 9; y++) p.set(x, y, 'i');
+      p.set(L + 1, fy + 9, 'i').set(R + 4, fy + 9, 'i');
+      p.stamp('.GGG.\nG...G', cx - 2, fy + 4);
+      break;
+    case 'cri':
+      // White eyes wide open, the seam of the mouth torn: stuffing at its edges.
+      for (const x of [L, R]) p.stamp('.kkkk.\nkwwwwk\nkwkkwk\nkwwwwk\n.kkkk.', x, E);
+      p.stamp(
+        `
+        ..kkkkk..
+        .kiiiiik.
+        kwiiiiiwk
+        kiiiiiiik
+        kwiiiiiwk
+        .kiiiiik.
+        ..kkkkk..
+        `,
+        cx - 4,
+        fy + 1,
+      );
+      break;
+    case 'cyclope':
+      // One button, far too big, sewn on with red thread.
+      p.stamp(
+        `
+        ..kkkkkk..
+        .kKKKKKKk.
+        kKKgKKgKKk
+        kKKKRRKKKk
+        kKKKRRKKKk
+        kKKgKKgKKk
+        .kKKKKKKf.
+        ..kkkkkk..
+        `,
+        cx - 5,
+        E - 1,
+      );
+      break;
+    case 'vide':
+      // Nothing. Not even the cheeks.
+      break;
+    case 'mains':
+      // Two small hands (a child's: Noa's) over the button eyes, fingers spread: peekaboo.
+      for (const [x, flip] of [
+        [cx - 16, false],
+        [cx + 1, true],
+      ] as const) {
+        const hand = Pix.of(
+          `
+          .s.s.s.......
+          .s.s.s.s.....
+          .s.s.s.s.....
+          .ssssssss....
+          .sssssssss...
+          ssssssssss.s.
+          sssssssssss..
+          ssssssssss...
+          .ssssssss....
+          ..ssssss.....
+          ...ssss......
+          `,
+        );
+        if (flip) hand.mirror();
+        hand.rim('s', 'S', flip ? -1 : 1, 1, 1);
+        p.blit(hand.contour('k'), x, E - 5);
+      }
+      p.stamp('G...G\n.G.G.\n..G..', cx - 2, fy + 6);
+      break;
+    case 'trous':
+      // The buttons are gone: two holes, the stuffing coming out of them, a loose red thread.
+      for (const x of [L - 1, R]) p.stamp('.kkkkk.\nkiiiiik\nkiiiiik\nkiwwwik\nkwwwwwk\n.kwwwk.\n..kwk..', x, E - 1);
+      p.stamp('R\nR\n.R\n.R\nR\nR', R + 6, E + 4);
+      p.stamp('.GGG.\nG...G', cx - 2, fy + 5);
+      break;
+  }
+  return p.toString();
+}
+
+/** The ring: a sheep's head (white wool, black face, red eyes), counted (12×11). */
+const CAROUSEL_SHEEP = `
+  ..kkkkkkk...
+  .kwwWwwwWk..
+  kwwkkkkkwWk.
+  kpkKKKKKkpk.
+  kwkKrKKrKkk.
+  .kkKKKKKk...
+  ..kKKgKKk...
+  ...kkkkk....
+  ..k.....k...
+  .kw.....wk..
+  ..k.....k...
+`;
+/** A spool of Mina's red thread (8×10). */
+const CAROUSEL_SPOOL = `
+  kkkkkkkk
+  kcccccck
+  .kRRrRk.
+  .kRrRRk.
+  .kRRRrk.
+  .kRrRRk.
+  .kRRRrk.
+  kcccccck
+  kCCCCCCk
+  kkkkkkkk
+`;
+/** A white button, four holes (7×7). */
+const CAROUSEL_BUTTON = `
+  ..kkk..
+  .kwwwk.
+  kwkwkwk
+  kwwwwWk
+  kwkWkWk
+  .kWWWk.
+  ..kkk..
+`;
+/** A scribble (10×8), in grey: it shows on the black. */
+const CAROUSEL_SCRIBBLE = `
+  ..dd......
+  .d..d..dd.
+  d....dd..d
+  .d..d.d...
+  ..dd...d.d
+  .......d.d
+  ....d..d..
+  .....dd...
+`;
+/** A white hand raised beside the head (10×14); the right one is its mirror. */
+const CAROUSEL_HAND = `
+  ..k.k.k...
+  .kwkwkwk..
+  .kwkwkwkk.
+  .kwkwkwkwk
+  .kwwwwwkwk
+  kwwwwwwwwk
+  kwwwwwwwwk
+  kWwwwwwwk.
+  .kWwwwwwk.
+  ..kWwwwk..
+  ...kwwwk..
+  ...kwwk...
+  ...kwwk...
+  ...kkkk...
+`;
+
 // Moutons-projectiles de Dodo (on les compte en sautant la barrière).
 const SHEEP = `
   ....kkkk....
@@ -1614,6 +1847,13 @@ export const ART: Record<string, SpriteDef> = {
   b_dodo_2: { art: dodo(1, false), outline: 'k' },
   b_dodo_dark: { art: dodo(0, true), outline: 'k' },
   b_dodo_dark_2: { art: dodo(1, true), outline: 'k' },
+  ...Object.fromEntries(DODO_FACES.map((f) => [`fx_manege_${f}`, { art: dodoFace(f), outline: 'k' }])),
+  fx_manege_mouton: CAROUSEL_SHEEP,
+  fx_manege_bobine: CAROUSEL_SPOOL,
+  fx_manege_bouton: CAROUSEL_BUTTON,
+  fx_manege_gribouille: CAROUSEL_SCRIBBLE,
+  fx_manege_main_g: CAROUSEL_HAND,
+  fx_manege_main_d: flipArt(CAROUSEL_HAND),
   b_sheep: SHEEP,
   b_sheep_big: SHEEP_BIG,
 

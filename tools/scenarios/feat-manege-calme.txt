@@ -1,0 +1,11 @@
+# Le manège de Dodo with « Réduire les flashs » (2.2+, scenes/carousel.ts): no black frame at all — the Morse stays
+# under the carousel, dim, on its three beats — and the faces cross-fade instead of cutting.
+query: debug=manege&calm=1&lang=fr
+eval: window.V = window.__veilleuse
+eval: (window.FACES = new Set(), window.FLASHES = 0, 1)
+eval: (setInterval(() => { const s = V.game.top; if (s && s.constructor.name === 'CarouselScene' && s.beat >= 0) { FACES.add(s.face); if (s.flashing) FLASHES++; } }, 25), 1)
+waitfor: V.scene() === 'CarouselScene' && V.game.top.calm === true && V.game.top.beat === 11
+shot:morse-calme
+waitfor: V.game.top.beat >= 22
+waitfor: V.scene() !== 'CarouselScene'
+assert: FLASHES === 0 && FACES.size === 12

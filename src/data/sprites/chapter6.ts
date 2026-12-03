@@ -945,6 +945,17 @@ const STAIN = (() => {
   return p.toString();
 })();
 
+/** 2.2+: dots and dashes in red thread on the fabric (the message itself is in the text: story/chapter6.ts). */
+const STITCHES = `
+  ................
+  .~~.~.~~..~.....
+  .!!.!.!!..!.....
+  ................
+  ..~.~~.~~..~~.~.
+  ..!.!!.!!..!!.!.
+  ................
+`;
+
 /** Gore colours (2.2): stuffing soaked red inside the plush. */
 const GORE = { b: '#7b1d28', B: '#43101a', r: '#b03244', R: '#e2697a' };
 
@@ -1114,6 +1125,7 @@ export const ART: Record<string, SpriteDef> = keep({
   prop_c6_fil_pendu_1: sprite(hangingThread(0)),
   prop_c6_fil_pendu_2: sprite(hangingThread(2)),
   prop_c6_tache: sprite(STAIN),
+  prop_c6_points: sprite(STITCHES),
   prop_c6_bourre_mouillee_1: sprite(wetLump(0), GORE),
   prop_c6_bourre_mouillee_2: sprite(wetLump(1), GORE),
   prop_c6_bourre_oeil: sprite(eyeLump(false), GORE),

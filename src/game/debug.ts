@@ -15,6 +15,7 @@ import { MAPS } from '../data/maps';
 import { deleteSave, G, maxHp, newState, SLOTS, writeSave } from './state';
 import { TitleScene, TITLE_VARIANTS, type TitleVariant } from './scenes/title';
 import { ImageScene } from './scenes/image';
+import { CarouselScene } from './scenes/carousel';
 import { MirrorScene } from './scenes/mirror';
 import { DEBUG_SCRIPTS } from './story';
 import { CreditsScene } from './scenes/credits';
@@ -34,6 +35,7 @@ import { setClock } from './clock';
  *   ?debug=pattern&id=rain&emotion=tristesse
  *   ?debug=image&key=souvenir_fenetre
  *   ?debug=mirror&ink=1                 the bathroom mirror scene alone (scenes/mirror.ts; &ink=1: the ink route)
+ *   ?debug=manege&calm=1                the fall into Dodo, his faces on the lullaby (scenes/carousel.ts; &calm=1: reduced flashes)
  *   ?debug=script&name=chapter1_intro&map=prairie
  *   ?debug=title | ?debug=credits
  *   ?debug=title&variant=point_de_croix|continuer_seul|soleil_blanc|silence_v2|veilleuse|night|dawn|dream (&days=23)
@@ -102,6 +104,12 @@ export function startDebug(p: URLSearchParams): void {
         while (true) await b.runPattern(id, Number(p.get('power') ?? 0));
       };
       void loop();
+      return;
+    }
+    case 'manege': {
+      game.replace(new BlackScene());
+      if (p.get('calm') === '1') fx.reduceFlashes = true;
+      void CarouselScene.play();
       return;
     }
     case 'mirror': {
