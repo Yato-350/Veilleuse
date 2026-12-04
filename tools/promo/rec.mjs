@@ -5,7 +5,7 @@
 //
 //   node tools/promo/rec.mjs <job.json> <outDir> [lang]
 //
-// Job: { query, boot?, setup?: js, probe?: js expression, recordAt?: true, tail?: ms,
+// Job: { query, comment?, boot?, setup?: js, probe?: js expression, recordAt?: true, tail?: ms,
 //        steps: [{ key, ms } | { wait } | { eval } | { print } | { until, max } | { readUntil, max, read } | { record: true }] }
 // In the query and every script, {lang} is the language and {you} the player's name the videos use (« Toi », "You").
 // The probe of every frame: the top scene, its clock (t), the dialogue (speaker, the text of the page, how much of it

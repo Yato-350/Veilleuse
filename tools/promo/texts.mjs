@@ -64,22 +64,12 @@ await page.waitForTimeout(800);
 const rendered = await page.evaluate(async (all) => {
   const { drawText, measure } = await import('/src/engine/font.ts');
   const { tr, tf } = await import('/src/i18n/index.ts');
+  // Cut where it reads best (split.js: the game's red line in the deletion is cut the same way).
+  const { split } = await import('/tools/promo/split.js');
   // Static, the way the game shows a deleted character's words (files.ts): letters and digits, ▓█░ in turn.
   const noise = (s) => {
     let i = 0;
     return [...s].map((ch) => (/[\p{L}\p{N}]/u.test(ch) ? ['▓', '█', '░'][i++ % 3] : ch)).join('');
-  };
-  // Cut where it reads best: after punctuation if the halves fit, else at the space that balances the lines.
-  const split = (s, max) => {
-    if (!max || measure(s) <= max) return [s];
-    const cuts = [];
-    for (let i = 1; i < s.length - 1; i++) if (s[i] === ' ') cuts.push(i);
-    const score = (i) => Math.max(measure(s.slice(0, i)), measure(s.slice(i + 1)));
-    const punct = cuts.filter((i) => /[.,…?!;:—]/.test(s[i - 1]) && score(i) <= max);
-    const pool = punct.length ? punct : cuts;
-    if (!pool.length) return [s];
-    const best = pool.reduce((a, b) => (score(b) < score(a) ? b : a));
-    return [...split(s.slice(0, best), max), ...split(s.slice(best + 1), max)];
   };
   const image = (s, full, color) => {
     const c = document.createElement('canvas');

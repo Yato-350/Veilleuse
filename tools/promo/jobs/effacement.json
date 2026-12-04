@@ -1,5 +1,7 @@
 {
  "query": "debug=files&lang={lang}",
+ "comment": "Dodo's red line: the game cuts it at 280 px, for its 320-px screen; the video's frame is narrower (165 game px at its closest), so here it is cut like the video's subtitles (split.js, 150 px), every row drawn by the game itself, where the game puts two rows.",
+ "setup": "(async () => { const { EraseScene } = await import('/src/game/scenes/erase.ts'); const { split } = await import('/tools/promo/split.js'); const { tr } = await import('/src/i18n/index.ts'); const draw = EraseScene.prototype.drawSubtitle; const typed = Object.getOwnPropertyDescriptor(EraseScene.prototype, 'subtitle').get; EraseScene.prototype.drawSubtitle = function (g) { const shown = [...typed.call(this)]; const rows = shown.length ? split(tr(this.lines[this.line][0]), 150) : []; if (rows.length < 2) return draw.call(this, g); let left = shown.length; rows.forEach((r, i) => { const n = Math.min(left, [...r].length); left -= n + 1; if (n <= 0) return; Object.defineProperty(this, 'subtitle', { value: [...r].slice(0, n).join(''), configurable: true }); g.save(); g.translate(0, 11 * i - 6 * (rows.length - 1)); try { draw.call(this, g); } finally { g.restore(); delete this.subtitle; } }); }; })()",
  "steps": [
   {
    "wait": 1800

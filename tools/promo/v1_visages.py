@@ -19,6 +19,18 @@ BEAT0 = REC.clock('CarouselScene', 96)
 DUR = 16.0
 N = int(DUR * FPS)
 SQ_Y = 340
+# The black frames (carousel.ts: beats 11, 19 and 27, 24 frames each): a word of Morse in each. The square shows the
+# middle 180 game pixels (×6); a longer word (« BATTERY ») gets 270 (×4), so that none of it is cut.
+FLASH = (11, 19, 27)
+
+
+def morse_span(b):
+    a = np.asarray(REC.at(BEAT0 + b * 0.5 + 0.3)).max(axis=2) > 40
+    xs = np.nonzero(a.any(axis=0))[0]
+    return 0 if not len(xs) else 2 * max(160 - xs.min(), xs.max() + 1 - 160) + 12
+
+
+SPAN = {b: (180 if morse_span(b) <= 180 else 270) for b in FLASH}
 
 
 def render(n):
@@ -27,7 +39,8 @@ def render(n):
     src = REC.at(BEAT0 + t + 0.004)
     # A push on every beat: 3.5 % bigger on the beat, back within a fifth of a second.
     z = 1 + 0.035 * np.exp(-(t % 0.5) * 14)
-    s = 180 / z
+    b = int(t // 0.5)
+    s = (SPAN[b] if b in FLASH and t % 0.5 < 0.4 else 180) / z
     x0, y0 = 160 - s / 2, 90 - s / 2
     sq = src.crop((round(x0), round(y0), round(x0 + s), round(y0 + s))).resize((1080, 1080), Image.NEAREST)
     c.paste(sq, (0, SQ_Y))

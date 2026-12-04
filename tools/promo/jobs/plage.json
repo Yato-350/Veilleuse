@@ -10,7 +10,7 @@
   },
   {
    "readUntil": "window.__veilleuse.G.state.flags.c5_ombre === true && window.__veilleuse.world.busy === 0 && !window.__veilleuse.dialogue.busy",
-   "max": 21000
+   "max": 26000
   }
  ],
  "tail": 300
