@@ -1,0 +1,18 @@
+[
+ {"name": "v1_hook", "raw": "HOW MANY FACES?"},
+ {"name": "v1_morse", "raw": "And a hidden message. In Morse.", "color": "#ff4a5a"},
+ {"name": "v1_brand", "raw": "VEILLEUSE"},
+ {"name": "v1_tag", "raw": "Sweet dreams.", "color": "#8a8fb0"},
+ {"name": "v2_hook", "raw": ["This game lets me delete", "the sheep's file."], "typed": true},
+ {"name": "v2_regard", "raw": "First, he watched me.", "typed": true},
+ {"name": "v2_suppr", "raw": ["So I deleted", "his file."], "typed": true},
+ {"name": "v2_fin", "raw": "He's still here.", "typed": true, "color": "#ff4a5a"},
+ {"name": "v3_c1", "raw": "It's 3:14 a.m."},
+ {"name": "v3_c2", "raw": "Mina is calling."},
+ {"name": "v3_c3", "raw": "The sheep keeps watch."},
+ {"name": "v3_c4", "raw": "He watches you sleep."},
+ {"name": "v3_c9", "raw": "It's always night."},
+ {"name": "end_pitch", "raw": "A psychological pixel-art RPG."},
+ {"name": "end_cta1", "raw": "Free · browser and Android"},
+ {"name": "end_cta2", "raw": "Link in bio", "color": "#ffe991"}
+]

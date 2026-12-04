@@ -1,0 +1,22 @@
+{
+ "query": "debug=sheet&filter=zzzz&lang={lang}",
+ "recordAt": true,
+ "steps": [
+  {
+   "record": true
+  },
+  {
+   "wait": 300
+  },
+  {
+   "eval": "import('/src/engine/audio.ts').then(({ audio }) => audio.playMusic('void', { restart: true }))"
+  },
+  {
+   "wait": 48000
+  },
+  {
+   "eval": "import('/src/engine/audio.ts').then(({ audio }) => audio.stopMusic(0))"
+  }
+ ],
+ "tail": 300
+}

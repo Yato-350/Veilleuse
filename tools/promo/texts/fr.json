@@ -1,0 +1,18 @@
+[
+ {"name": "v1_hook", "raw": "COMBIEN DE VISAGES ?"},
+ {"name": "v1_morse", "raw": "Et un message caché. En morse.", "color": "#ff4a5a"},
+ {"name": "v1_brand", "raw": "VEILLEUSE"},
+ {"name": "v1_tag", "raw": "Fais de beaux rêves.", "color": "#8a8fb0"},
+ {"name": "v2_hook", "raw": ["Le jeu me laisse supprimer", "le fichier du mouton."], "typed": true},
+ {"name": "v2_regard", "raw": "D'abord, il m'a regardé.", "typed": true},
+ {"name": "v2_suppr", "raw": ["Alors j'ai supprimé", "son fichier."], "typed": true},
+ {"name": "v2_fin", "raw": "Il est toujours là.", "typed": true, "color": "#ff4a5a"},
+ {"name": "v3_c1", "raw": "Il est 3 h 14."},
+ {"name": "v3_c2", "raw": "Mina appelle."},
+ {"name": "v3_c3", "raw": "Le mouton veille."},
+ {"name": "v3_c4", "raw": "Il te regarde dormir."},
+ {"name": "v3_c9", "raw": "Il fait toujours nuit."},
+ {"name": "end_pitch", "raw": "Un RPG psychologique en pixel art."},
+ {"name": "end_cta1", "raw": "Gratuit · navigateur et Android"},
+ {"name": "end_cta2", "raw": "Lien en bio", "color": "#ffe991"}
+]

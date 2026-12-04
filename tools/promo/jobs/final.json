@@ -1,0 +1,91 @@
+{
+ "query": "debug=script&name=chapter6_final&phase=4&lang={lang}",
+ "boot": 200,
+ "steps": [
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1100
+  }
+ ],
+ "tail": 1000
+}

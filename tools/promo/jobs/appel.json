@@ -1,0 +1,28 @@
+{
+ "query": "debug=script&name=phone_ring&lang={lang}",
+ "boot": 0,
+ "steps": [
+  {
+   "wait": 5200
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 900
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 900
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 900
+  }
+ ],
+ "tail": 200
+}

@@ -1,0 +1,43 @@
+{
+ "query": "debug=script&name=c3_final&lang={lang}",
+ "boot": 0,
+ "steps": [
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 900
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 900
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 900
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 900
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 900
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 900
+  }
+ ],
+ "tail": 200
+}

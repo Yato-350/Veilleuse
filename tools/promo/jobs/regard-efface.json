@@ -1,0 +1,27 @@
+{
+ "query": "debug=script&name=interlude3_fin&lang={lang}&meta=endings:aube,deleted:dodo",
+ "setup": "(window.__veilleuse.G.state.playerName = '{you}', 1)",
+ "steps": [
+  {
+   "wait": 600
+  },
+  {
+   "readUntil": "window.__veilleuse.scene() === 'GazeScene'",
+   "max": 20000,
+   "read": 1500
+  },
+  {
+   "until": "window.__veilleuse.scene() !== 'GazeScene'",
+   "max": 20000
+  },
+  {
+   "readUntil": "!!window.__veilleuse.dialogue.choices",
+   "max": 20000,
+   "read": 1500
+  },
+  {
+   "wait": 1200
+  }
+ ],
+ "tail": 400
+}

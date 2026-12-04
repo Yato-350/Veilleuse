@@ -1,0 +1,37 @@
+{
+ "query": "debug=sheet&filter=zzzz&lang={lang}",
+ "recordAt": true,
+ "steps": [
+  {
+   "record": true
+  },
+  {
+   "wait": 500
+  },
+  {
+   "eval": "import('/src/engine/audio.ts').then(({ audio }) => audio.sfx('static', { vol: 0.35, pitch: 0.8 }))"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "import('/src/engine/audio.ts').then(({ audio }) => audio.sfx('heartbeat', { vol: 0.6, pitch: 0.7 }))"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "import('/src/engine/audio.ts').then(({ audio }) => audio.sfx('drip', { vol: 0.8, pitch: 0.6 }))"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "import('/src/engine/audio.ts').then(({ audio }) => audio.sfx('static', { vol: 0.6, pitch: 0.6 }))"
+  },
+  {
+   "wait": 1500
+  }
+ ],
+ "tail": 300
+}

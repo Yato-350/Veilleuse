@@ -1,0 +1,17 @@
+{
+ "query": "debug=map&map=plage&spawn=default&chapter=5&flags=c5_intro,c5_coquillages=11,c5_mina_parle=2&lang={lang}",
+ "setup": "((() => { const p = V.world.player; p.x = 16 * 16 + 8; p.y = 7 * 16 + 14; p.dir = 'down'; V.world.snapCamera(); })(), 1)",
+ "steps": [
+  {
+   "wait": 2200
+  },
+  {
+   "eval": "window.__veilleuse.G.state.flags.c5_coquillages = 12"
+  },
+  {
+   "readUntil": "window.__veilleuse.G.state.flags.c5_ombre === true && window.__veilleuse.world.busy === 0 && !window.__veilleuse.dialogue.busy",
+   "max": 21000
+  }
+ ],
+ "tail": 300
+}

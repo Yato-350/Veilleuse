@@ -1,0 +1,44 @@
+{
+ "query": "debug=files&lang={lang}",
+ "steps": [
+  {
+   "wait": 1800
+  },
+  {
+   "key": "ArrowDown"
+  },
+  {
+   "wait": 700
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 2600
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "until": "window.__veilleuse.game.top.phase === 'popup'",
+   "max": 45000
+  },
+  {
+   "wait": 1800
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 2400
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 3200
+  }
+ ],
+ "tail": 300,
+ "probe": "(() => { const s = window.__veilleuse.game.top; const n = s && s.constructor.name; if (n === 'EraseScene') return { phase: s.phase, line: s.line, sub: s.subtitle, prog: s.progress, popup: s.popup, cmd: s.phase === 'type' ? Math.max(0, Math.floor(s.pt / s.typeSpeed()) - (s.command.length - 14)) : 0 }; if (n === 'FilesScene') return { confirm: s.confirm, ghost: s.ghostAt >= 0 ? s.t - s.ghostAt : -1 }; return {}; })()"
+}

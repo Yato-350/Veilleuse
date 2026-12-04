@@ -1,0 +1,10 @@
+{
+ "query": "debug=title&lang={lang}",
+ "boot": 2500,
+ "steps": [
+  {
+   "wait": 6500
+  }
+ ],
+ "tail": 200
+}

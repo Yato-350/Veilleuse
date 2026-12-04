@@ -1,0 +1,31 @@
+{
+ "query": "debug=script&name=prologue_dodo&lang={lang}",
+ "boot": 0,
+ "steps": [
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1300
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1300
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1300
+  },
+  {
+   "key": "KeyZ"
+  },
+  {
+   "wait": 1300
+  }
+ ],
+ "tail": 200
+}

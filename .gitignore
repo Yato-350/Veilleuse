@@ -9,3 +9,7 @@ test-results/
 android/
 ios/
 scenario-shots/
+
+# The social videos (tools/promo/make.sh): recordings, texts, renders
+promo-out/
+__pycache__/

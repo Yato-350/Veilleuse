@@ -1,0 +1,18 @@
+{
+ "query": "debug=map&map=hopital&spawn=start&chapter=3&party=mina&flags=c3_loop=2,c3_heard_2,c3_hosp_in,c3_corridor&lang={lang}",
+ "setup": "(V.world.entities.filter((e) => e.kind === 'enemy').forEach((e) => V.world.removeEntity(e)), (() => { const p = V.world.player; p.x = 27 * 16 + 8; p.y = 4 * 16 + 14; p.dir = 'right'; V.world.resetFollower(); V.world.snapCamera(); })(), 1)",
+ "steps": [
+  {
+   "wait": 900
+  },
+  {
+   "key": "ArrowRight",
+   "ms": 1100
+  },
+  {
+   "readUntil": "false",
+   "max": 6000
+  }
+ ],
+ "tail": 300
+}

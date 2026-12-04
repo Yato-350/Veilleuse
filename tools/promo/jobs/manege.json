@@ -1,0 +1,27 @@
+{
+ "query": "debug=sheet&filter=zzzz&lang={lang}",
+ "recordAt": true,
+ "steps": [
+  {
+   "eval": "(window.__veilleuse.game.replace({ update() {}, draw(g) { g.fillStyle = '#000'; g.fillRect(0, 0, 320, 180); } }), 1)"
+  },
+  {
+   "record": true
+  },
+  {
+   "wait": 400
+  },
+  {
+   "eval": "import('/src/game/scenes/carousel.ts').then((m) => { m.CarouselScene.play(); })"
+  },
+  {
+   "until": "window.__veilleuse.scene() === 'CarouselScene'",
+   "max": 5000
+  },
+  {
+   "until": "window.__veilleuse.scene() !== 'CarouselScene'",
+   "max": 40000
+  }
+ ],
+ "tail": 1200
+}
