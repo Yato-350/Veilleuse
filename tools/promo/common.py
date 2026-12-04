@@ -267,11 +267,14 @@ def encode(path, render, n):
 
 
 def mux(video, wav, out, lufs=-14):
-    """Two-pass loudness normalisation (linear: the mix is not squashed) and the final mp4 (AAC, faststart)."""
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', f'loudnorm=I={lufs}:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'],
+    """Two-pass loudness normalisation (linear when the peaks allow it: the mix is not squashed) and the final mp4 (AAC,
+    faststart). Then nothing above 16 kHz, a limiter at -2 dB, and AAC at 256 kb/s: on the static of V2 the encoder
+    overshoots by up to 3 dB otherwise, and the peaks of the file must stay under 0 dB once decoded (-1.9 dB measured)."""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', f'loudnorm=I={lufs}:TP=-2:LRA=11:print_format=json', '-f', 'null', '-'],
                        capture_output=True, text=True).stderr
     j = json.loads(r[r.rfind('{'):r.rfind('}') + 1])
-    af = (f"loudnorm=I={lufs}:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
-          f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', wav, '-c:v', 'copy', '-af', af, '-ar', '48000', '-c:a', 'aac', '-b:a', '192k',
+    af = (f"loudnorm=I={lufs}:TP=-2:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
+          f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,"
+          "aresample=48000,lowpass=f=16000,alimiter=limit=0.79:attack=2:level=false:latency=true")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', wav, '-c:v', 'copy', '-af', af, '-ar', '48000', '-c:a', 'aac', '-b:a', '256k',
                     '-shortest', '-movflags', '+faststart', out], check=True)

@@ -74,8 +74,8 @@ sont remplacés par un morse discret, les visages se fondent l'un dans l'autre e
 
 ## 3. Les trois vidéos
 
-Toutes : 1080×1920, 30 images/s, H.264 + AAC 192 kb/s, son normalisé à −14 LUFS (le niveau des réseaux), départ rapide
-(`faststart`). Les textes sont dans la police du jeu, agrandie sans flou, et restent dans la zone sûre (voir §4).
+Toutes : 1080×1920, 30 images/s, H.264 + AAC 256 kb/s, son normalisé à −14 LUFS (le niveau des réseaux), crêtes sous
+−1 dB, départ rapide (`faststart`). Les textes sont dans la police du jeu, agrandie sans flou, et restent dans la zone sûre (voir §4).
 
 ### V1 « Combien de visages ? » — 16 s, en boucle
 
